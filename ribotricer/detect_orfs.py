@@ -547,7 +547,8 @@ def _detect_one(bam: str, outdir: str, **kwargs) -> tuple[str, str | None]:
     prefix = os.path.join(outdir, _sample_name(bam))
     try:
         detect_orfs(bam=bam, prefix=prefix, parsed_index=_WORKER_INDEX, **kwargs)
-    except Exception as e:  # keep going: one bad BAM must not kill the batch
+    # SystemExit too: detect_orfs reports per-sample data problems via sys.exit
+    except (Exception, SystemExit) as e:  # one bad BAM must not kill the batch
         return bam, f"{type(e).__name__}: {e}"
     return bam, None
 

@@ -24,6 +24,7 @@ import pandas as pd
 from .common import mkdir_p, parent_dir
 from .const import (
     CUTOFF,
+    META_MIN_READS,
     MINIMUM_DENSITY_OVER_ORF,
     MINIMUM_READS_PER_CODON,
     MINIMUM_VALID_CODONS,
@@ -157,6 +158,7 @@ def determine_cutoff_bam(
     phase_score_cutoff: float = CUTOFF,
     min_valid_codons: int = MINIMUM_VALID_CODONS,
     report_all: bool = True,
+    meta_min_reads: int = META_MIN_READS,
 ) -> None:
     """Learn cutoff empirically from the given data.
 
@@ -193,6 +195,8 @@ def determine_cutoff_bam(
         Minimum valid codons, by default MINIMUM_VALID_CODONS.
     report_all : bool, optional
         Whether to report all ORFs, by default True.
+    meta_min_reads : int, optional
+        Minimum reads for a read length to be used, by default META_MIN_READS.
     """
     if ribo_stranded_protocols is None:
         ribo_stranded_protocols = []
@@ -241,6 +245,7 @@ def determine_cutoff_bam(
             min_valid_codons_ratio=MINIMUM_VALID_CODONS_RATIO,
             min_density_over_orf=MINIMUM_DENSITY_OVER_ORF,
             report_all=report_all,
+            meta_min_reads=meta_min_reads,
         )
         ribo_tsvs.append(f"{bam_prefix}_translating_ORFs.tsv")
     print(f"Running ribotricer on {len(rna_bams)} RNA-seq {sample_str} ..... \n")
@@ -260,6 +265,7 @@ def determine_cutoff_bam(
             min_valid_codons_ratio=MINIMUM_VALID_CODONS_RATIO,
             min_density_over_orf=MINIMUM_DENSITY_OVER_ORF,
             report_all=report_all,
+            meta_min_reads=meta_min_reads,
         )
         rna_tsvs.append(f"{bam_prefix}_translating_ORFs.tsv")
     determine_cutoff_tsv(ribo_tsvs, rna_tsvs, filter_by, sampling_ratio, reps)

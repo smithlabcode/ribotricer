@@ -200,6 +200,12 @@ def metagene_coverage(
     for length, reads in list(read_lengths.items()):
         if reads < meta_min_reads:
             del read_lengths[length]
+    if not read_lengths:
+        sys.exit(
+            f"Error: no read length has at least {meta_min_reads} uniquely mapped "
+            f"reads (counts per length: {prefix}_bam_summary.txt). "
+            "Lower --meta-min-reads to proceed."
+        )
 
     for length in tqdm(read_lengths, unit="read-length", leave=False):
         metagene_coverage_start: pd.Series = pd.Series(dtype=float)

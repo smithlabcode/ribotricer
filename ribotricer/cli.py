@@ -526,6 +526,13 @@ def orf_seq_cmd(
     show_default=True,
     help="Number of bootstraps",
 )
+@click.option(
+    "--meta-min-reads",
+    type=int,
+    default=META_MIN_READS,
+    show_default=True,
+    help="Minimum number of reads for a read length to be considered (BAM input)",
+)
 def determine_cutoff_cmd(
     ribo_bams: str | None,
     rna_bams: str | None,
@@ -538,6 +545,7 @@ def determine_cutoff_cmd(
     min_valid_codons: int,
     sampling_ratio: float,
     n_bootstraps: int,
+    meta_min_reads: int,
 ) -> None:
     """Learn cutoff command handler."""
     filter_by = _clean_input(filter_by_tx_annotation)
@@ -588,6 +596,7 @@ def determine_cutoff_cmd(
                 phase_score_cutoff,
                 min_valid_codons,
                 report_all=True,
+                meta_min_reads=meta_min_reads,
             )
     else:
         determine_cutoff_tsv(
